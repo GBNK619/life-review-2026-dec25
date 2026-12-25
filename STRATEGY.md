@@ -47,3 +47,17 @@
 - One sentence, 152 characters — inside the 1–200 limit.
 - Self-directed humour only; no one else is the butt of the joke.
 - No profanity, no brand names, nothing that needs context to land.
+
+Validated locally before submission.
+
+## Revision note (25 Dec 2026)
+
+Revision pass kept the line exactly as written (152 characters, limit
+200) — the shape was already doing its work, so the changes were to the
+code around it, not the joke. `main.ts` now names the 1–200 constraint
+as `MIN_CHARS`/`MAX_CHARS` constants, asserts the code-point count and
+single-line requirement at runtime (failing loudly if a future edit
+breaks either), and reports `OK: 152/200 characters, single line.` on
+stderr so stdout remains exactly the entry. Verified by running
+`node main.ts` before, between, and after the two edits: output and
+`/output/entry.txt` unchanged throughout.
